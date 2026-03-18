@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<body style="background:#0b3d2e;color:white;text-align:center">
+
+<h1>Poker Table</h1>
+<button onclick="deal()">Deal</button>
+
+<div id="table"></div>
+
+<script>
+async function deal(){
+ const r=await fetch('/deal')
+ const d=await r.json()
+
+ let html=""
+ d.players.forEach((p,i)=>{
+  html+=`<div>Player ${i+1}: ${p.join(" ")} - ${d.equity[i]}%</div>`
+ })
+ document.getElementById("table").innerHTML=html
+}
+</script>
+
+</body>
+</html>
